@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Claims Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Insurance Claims Dashboard</h1>
+    <p class="subtitle">Claims operations at a glance &middot; synthetic demo data</p>
+  </div>
+  <button id="newClaimBtn" class="btn btn-primary">+ File a claim</button>
+</header>
+
+<main>
+  <!-- KPI cards, populated from GET /api/stats -->
+  <section class="kpis" aria-label="Key metrics">
+    <div class="card kpi"><span class="kpi-label">Total claims</span><span class="kpi-value" id="kpiTotal">–</span></div>
+    <div class="card kpi"><span class="kpi-label">Pending review</span><span class="kpi-value" id="kpiPending">–</span></div>
+    <div class="card kpi"><span class="kpi-label">Approval rate</span><span class="kpi-value" id="kpiApproval">–</span></div>
+    <div class="card kpi"><span class="kpi-label">Total paid</span><span class="kpi-value" id="kpiPaid">–</span></div>
+    <div class="card kpi"><span class="kpi-label">Avg. claim amount</span><span class="kpi-value" id="kpiAvg">–</span></div>
+  </section>
+
+  <!-- Charts drawn on canvas with no external libraries -->
+  <section class="charts">
+    <div class="card chart-card">
+      <h2>Claims by status</h2>
+      <canvas id="statusChart" width="420" height="240"></canvas>
+    </div>
+    <div class="card chart-card">
+      <h2>Claims filed by month</h2>
+      <canvas id="monthChart" width="520" height="240"></canvas>
+    </div>
+  </section>
+
+  <!-- Search + filters drive GET /api/claims?search=&status=&type= -->
+  <section class="card">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search claim #, policy #, or policyholder…" aria-label="Search claims">
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option>Submitted</option><option>In Review</option>
+        <option>Approved</option><option>Denied</option><option>Paid</option>
+      </select>
+      <select id="typeFilter" aria-label="Filter by claim type">
+        <option value="">All types</option>
+        <option>Disability</option><option>Life</option>
+        <option>Accident</option><option>Critical Illness</option>
+      </select>
+      <span id="resultCount" class="muted"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Claim #</th><th>Policyholder</th><th>Type</th><th>Status</th>
+          <th class="num">Claimed</th><th class="num">Approved</th><th>Filed</th>
+        </tr></thead>
+        <tbody id="claimsBody"></tbody>
+      </table>
+    </div>
+    <p id="emptyState" class="muted hidden">No claims match those filters.</p>
+  </section>
+</main>
+
+<!-- Claim detail drawer: details, audit history, status actions -->
+<div id="drawerOverlay" class="overlay hidden">
+  <aside class="drawer" role="dialog" aria-label="Claim details">
+    <button id="drawerClose" class="btn btn-ghost" aria-label="Close">✕</button>
+    <div id="drawerContent"></div>
+  </aside>
+</div>
+
+<!-- File-a-claim modal -->
+<div id="modalOverlay" class="overlay hidden">
+  <div class="modal" role="dialog" aria-label="File a claim">
+    <h2>File a claim</h2>
+    <form id="claimForm">
+      <label>Policy
+        <select id="policySelect" required></select>
+      </label>
+      <label>Amount claimed (USD)
+        <input id="amountInput" type="number" min="1" step="0.01" required placeholder="e.g. 5000">
+      </label>
+      <label>Description
+        <textarea id="descriptionInput" rows="3" maxlength="500" required
+          placeholder="Briefly describe what happened"></textarea>
+      </label>
+      <p id="formError" class="error hidden"></p>
+      <div class="form-actions">
+        <button type="button" id="cancelClaim" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit claim</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">Built by Hannah Gaddie &middot; Java, Spring Boot, SQL &middot; Personal project with synthetic data</footer>
+<script src="app.js"></script>
+</body>
+</html>
