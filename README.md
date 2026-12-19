@@ -37,17 +37,9 @@ an audit trail. This dashboard is that project, end to end.
 
 ## Screenshots
 
-<!-- Add screenshots here after running the app:
-     1. mvn spring-boot:run
-     2. Open http://localhost:8080
-     3. Save captures as docs/screenshots/dashboard.png and
-        docs/screenshots/claim-detail.png, then uncomment below.
 ![Dashboard](docs/screenshots/dashboard.png)
-![Claim detail](docs/screenshots/claim-detail.png)
--->
 
-Screenshots will be added from a local run; see the comment above for
-how to capture them.
+![Claim detail](docs/screenshots/claim-detail.png)
 
 ## Tech stack
 
